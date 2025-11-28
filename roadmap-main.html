@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>نقشه راه سیستم نوبت‌دهی SaaS (n8n + Web App)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --card: #020617;
+      --card-soft: #030712;
+      --border: #1e293b;
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-2: #a855f7;
+      --accent-3: #22c55e;
+      --danger: #f97373;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    h1 span.badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      background: rgba(15,23,42,0.85);
+      color: var(--accent);
+    }
+
+    .header-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.75);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+    }
+
+    .chip span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.05), #020617 50%);
+      padding: 16px 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .card.soft {
+      background: linear-gradient(145deg, rgba(15,23,42,0.9), rgba(2,6,23,0.98));
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title span.icon {
+      font-size: 18px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+
+    .pill.blue span.dot {
+      background: var(--accent);
+    }
+
+    .pill.purple span.dot {
+      background: var(--accent-2);
+    }
+
+    .pill.green span.dot {
+      background: var(--accent-3);
+    }
+
+    .pill.red span.dot {
+      background: var(--danger);
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .list-compact {
+      padding-right: 16px;
+      margin: 6px 0 0;
+    }
+
+    .list-compact li {
+      margin-bottom: 3px;
+    }
+
+    /* Timeline */
+    .timeline {
+      margin-top: 32px;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline-title span {
+      font-size: 20px;
+    }
+
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .timeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .timeline-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .phase-card {
+      border-radius: 16px;
+      padding: 12px 12px 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(15,23,42,0.85), rgba(15,23,42,0.98));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .phase-badge span.num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .phase-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .phase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .phase-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--text-soft);
+    }
+
+    .phase-body {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .phase-body ul {
+      margin: 2px 0 0;
+      padding-right: 16px;
+    }
+
+    .phase-body li {
+      margin-bottom: 2px;
+    }
+
+    .phase-overlay {
+      position: absolute;
+      inset-inline-start: -20px;
+      inset-block-start: -20px;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(56,189,248,0.1), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Swimlanes (Roles) */
+    .lanes {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .lanes {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .lane {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(2,6,23,0.99));
+      padding: 14px 14px 16px;
+    }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .lane-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lane-title span.icon {
+      font-size: 18px;
+    }
+
+    .lane-body {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .lane-body h4 {
+      font-size: 11px;
+      font-weight: 600;
+      margin: 6px 0 2px;
+      color: #cbd5f5;
+    }
+
+    .lane-body ul {
+      margin: 0;
+      padding-right: 14px;
+    }
+
+    .lane-body li {
+      margin-bottom: 2px;
+    }
+
+    /* SaaS & Analytics & Future */
+    .section-title {
+      margin-top: 32px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.icon {
+      font-size: 18px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <div class="tagline">n8n + Web App · سیستم نوبت‌دهی SaaS</div>
+      <h1>
+        نقشه راه محصول درمانگاه SaaS
+        <span class="badge">کل بک‌اند روی n8n · فرانت وب‌اپ</span>
+      </h1>
+
+      <div class="header-sub">
+        <div>🎯 سناریو: کلینیک / درمانگاه با سه نقش کاربر، دکتر، ادمین + مدل SaaS برای چندین کلینیک</div>
+        <div class="chips">
+          <div class="chip"><span class="dot"></span> Backend Orchestration: n8n</div>
+          <div class="chip"><span class="dot"></span> Frontend: Web App (SPA)</div>
+          <div class="chip"><span class="dot"></span> Wallet + Payment + Refund</div>
+          <div class="chip"><span class="dot"></span> Multi-tenant SaaS & Analytics</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- High level view -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">🧱</span>
+            معماری کلی سیستم
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            n8n Orchestrator
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="list-compact">
+            <li>Web App فقط با API / Webhook به n8n وصل می‌شود – منطق کسب‌وکار ۱۰۰٪ داخل n8n.</li>
+            <li>DB مرکزی (PostgreSQL / MySQL) با ستون <code>clinic_id</code> برای حالت SaaS و چند کلینیک.</li>
+            <li>درگاه پرداخت، SMS، Email به صورت Integration در n8n با Credentialهای جدا.</li>
+            <li>تمام سناریوهای حیاتی: ثبت‌نام، لاگین، نوبت‌دهی، لغو، پرداخت، کیف پول، پیام‌رسانی، گزارش‌گیری.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">📦</span>
+            ماژول‌های اصلی که باید داشته باشی
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            Core Modules
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="list-compact">
+            <li><strong>Auth & Roles:</strong> User / Doctor / Admin با JWT و کنترل سطح دسترسی.</li>
+            <li><strong>Appointment Engine:</strong> تعریف شیفت و اسلات، رزرو، لغو، ظرفیت، وضعیت‌ها.</li>
+            <li><strong>Payment & Wallet:</strong> پرداخت درگاه، ذخیره اعتبار، Refund داخل کیف پول.</li>
+            <li><strong>Notifications:</strong> SMS / Email / in-app برای نوبت، یادآوری، لغو، ثبت‌نام.</li>
+            <li><strong>SaaS & Subscription:</strong> مدیریت پلن‌ها، مصرف، درآمد، محدودیت و ارتقا.</li>
+            <li><strong>Analytics & Monitoring:</strong> داشبورد آمار برای Admin، Doctor، و صاحب SaaS.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <section class="timeline">
+      <div class="timeline-header">
+        <div class="timeline-title">
+          <span>🗺️</span>
+          تایم‌لاین مراحل توسعه (فاز به فاز)
+        </div>
+        <div class="timeline-legend">
+          <div class="pill blue"><span class="dot"></span> n8n Workflows</div>
+          <div class="pill green"><span class="dot"></span> Frontend</div>
+          <div class="pill purple"><span class="dot"></span> Data / SaaS</div>
+          <div class="pill red"><span class="dot"></span> Critical Paths</div>
+        </div>
+      </div>
+
+      <div class="timeline-grid">
+        <!-- Phase 0 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F0</span> طراحی معماری و مدل داده
+          </div>
+          <div class="phase-title">Foundation · بدون این، بقیه فازها کشک</div>
+          <div class="phase-tags">
+            <span class="phase-tag">DB Schema</span>
+            <span class="phase-tag">Multi-tenant</span>
+            <span class="phase-tag">Security</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>طراحی جداول: <code>users, clinics, doctors, appointment_slots, appointments</code> و ...</li>
+              <li>ستون <code>clinic_id</code> در همه‌چیز برای SaaS.</li>
+              <li>تعریف Roleها و الگوی JWT (user_id, role, clinic_id).</li>
+              <li>ستاپ n8n: یک اینستنس Prod، فولدرهای ماژولار (auth, appointments, payments,...).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 1 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F1</span> Auth & Roles
+          </div>
+          <div class="phase-title">ثبت‌نام، لاگین، ادمین → دکتر</div>
+          <div class="phase-tags">
+            <span class="phase-tag">User</span>
+            <span class="phase-tag">Doctor</span>
+            <span class="phase-tag">Admin</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>Workflow ثبت‌نام User با موبایل، ایمیل اختیاری، OTP در صورت نیاز.</li>
+              <li>Workflow لاگین سه نقش با JWT و برگشت role + clinic_id.</li>
+              <li>Workflow ساخت Doctor فقط توسط Admin (به‌همراه username/password).</li>
+              <li>صفحات فرانت Auth: Register (User)، Login مشترک با Redirect بر اساس Role.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F2</span> موتور نوبت‌دهی
+          </div>
+          <div class="phase-title">Slots · Booking · Cancel</div>
+          <div class="phase-tags">
+            <span class="phase-tag">Doctor Shifts</span>
+            <span class="phase-tag">Appointment Engine</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>Workflow تعریف شیفت و تولید اسلات‌ها برای هر دکتر و کلینیک.</li>
+              <li>Workflow رزرو نوبت: چک ظرفیت، مالکیت کلینیک، وضعیت پرداخت.</li>
+              <li>Workflow لغو نوبت (User/Doctor) با قوانین Refund.</li>
+              <li>صفحات فرانت: انتخاب دکتر، نمایش اسلات‌ها، نوبت‌های من، لغو نوبت.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F3</span> پرداخت و کیف پول
+          </div>
+          <div class="phase-title">Payment, Wallet, Refund</div>
+          <div class="phase-tags">
+            <span class="phase-tag">Gateway</span>
+            <span class="phase-tag">Wallet</span>
+            <span class="phase-tag">Transactions</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>Workflow شروع پرداخت: ساخت تراکنش Pending و رفتن به درگاه.</li>
+              <li>Webhook بازگشت: تایید، تغییر status، اتصال به appointment یا کیف پول.</li>
+              <li>Workflow Refund: برگرداندن پول به کیف پول در سناریوی لغو مجاز.</li>
+              <li>صفحه کیف پول کاربر: موجودی، تاریخچه، قوانین Refund.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F4</span> پیام‌رسانی و نوتیفیکیشن
+          </div>
+          <div class="phase-title">SMS / Email / In-App</div>
+          <div class="phase-tags">
+            <span class="phase-tag">Reminders</span>
+            <span class="phase-tag">Status Updates</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>Workflow مرکزی نوتیفیکیشن: Trigger روی ثبت نوبت، یادآوری، لغو، ثبت‌نام.</li>
+              <li>اتصال به سرویس SMS و Email با Logging داخل جدول <code>messages</code>.</li>
+              <li>صفحه «پیام‌ها» برای دکتر و User، Badge نوتیفیکیشن داخل UI.</li>
+              <li>Reminder خودکار ۲۴ ساعت قبل از نوبت با Cron در n8n.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F5</span> داشبورد و آمار
+          </div>
+          <div class="phase-title">Reporting برای Admin و Doctor</div>
+          <div class="phase-tags">
+            <span class="phase-tag">KPI</span>
+            <span class="phase-tag">Charts</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>Workflowهای روزانه برای Summarize: نوبت‌ها، درآمد، لغوها، کاربران فعال.</li>
+              <li>داشبورد Admin: درآمد ماهانه، تعداد نوبت‌ها، مصرف هر کلینیک، MRR ساده.</li>
+              <li>داشبورد Doctor: نوبت‌های امروز، این هفته، بیماران تکراری، no-show rate.</li>
+              <li>داشبورد User: تاریخچه نوبت، مجموع پرداخت، پیشنهادات هوشمند.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 6 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F6</span> SaaS & Subscription
+          </div>
+          <div class="phase-title">چندین کلینیک · پلن‌ها · درآمد</div>
+          <div class="phase-tags">
+            <span class="phase-tag">Multi-tenant</span>
+            <span class="phase-tag">Plans</span>
+            <span class="phase-tag">Billing</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>Workflow ساخت کلینیک جدید + Admin آن با subdomain اختصاصی.</li>
+              <li>Workflow مدیریت پلن‌ها و اشتراک‌ها، تمدید، تعلیق، ارتقا/تنزیل.</li>
+              <li>مانیتورینگ مصرف: تعداد نوبت‌ها، SMS، دکترهای فعال نسبت به پلن.</li>
+              <li>داشبورد صاحب SaaS: درآمد کل، لیست کلینیک‌ها، وضعیت اشتراک.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 7 -->
+        <div class="phase-card">
+          <div class="phase-overlay"></div>
+          <div class="phase-badge">
+            <span class="num">F7</span> مانیتورینگ، لاگینگ، کیفیت
+          </div>
+          <div class="phase-title">اگر این نباشد، Prod = قمار</div>
+          <div class="phase-tags">
+            <span class="phase-tag">Logs</span>
+            <span class="phase-tag">Alerts</span>
+            <span class="phase-tag">E2E Tests</span>
+          </div>
+          <div class="phase-body">
+            <ul>
+              <li>Logging کامل روی n8n: خطاها، مدت اجرا، Retry.</li>
+              <li>Alert روی سناریوهای Critical: failure پرداخت، ناتوانی در رزرو، مشکل SMS.</li>
+              <li>تست end-to-end برای Flow کامل User و Doctor و Admin.</li>
+              <li>Rate limiting و امنیت API برای جلوگیری از abuse.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Swimlanes for roles -->
+    <section class="lanes">
+      <!-- User -->
+      <div class="lane">
+        <div class="lane-header">
+          <div class="lane-title">
+            <span class="icon">👤</span>
+            Lane: کاربر (مریض)
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            UX-Centric
+          </div>
+        </div>
+        <div class="lane-body">
+          <h4>قابلیت‌های اصلی</h4>
+          <ul>
+            <li>ثبت‌نام و لاگین ساده با موبایل (OTP در صورت نیاز).</li>
+            <li>رزرو نوبت برای دکتر و کلینیک، مشاهده اسلات‌های آزاد.</li>
+            <li>لغو نوبت (با قوانین Refund شفاف).</li>
+            <li>کیف پول داخلی برای ذخیره مبلغ نوبت‌های لغو شده.</li>
+          </ul>
+
+          <h4>ویژگی‌های متمایز پیشنهادی</h4>
+          <ul>
+            <li>داشبورد شخصی: تاریخچه، مجموع پرداخت، پزشکان مورد علاقه.</li>
+            <li>پیشنهاد هوشمند ساعت/روز براساس الگوی رفتاری خودش.</li>
+            <li>امتیازدهی و ثبت نظر برای هر دکتر بعد از نوبت.</li>
+            <li>در فاز بعد: امکان مشاوره آنلاین (Video/Chat) از همان موتور نوبت‌دهی.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Doctor -->
+      <div class="lane">
+        <div class="lane-header">
+          <div class="lane-title">
+            <span class="icon">🩺</span>
+            Lane: دکتر
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            Operational
+          </div>
+        </div>
+        <div class="lane-body">
+          <h4>قابلیت‌های اصلی</h4>
+          <ul>
+            <li>لاگین (بدون ثبت‌نام مستقیم؛ فقط از طرف Admin ساخته می‌شود).</li>
+            <li>تعریف و مدیریت شیفت‌ها و اسلات‌های زمانی.</li>
+            <li>مشاهده نوبت‌های امروز/این هفته، وضعیت بیماران.</li>
+            <li>لغو نوبت در صورت نیاز (با تریگر Refund برای کاربر).</li>
+          </ul>
+
+          <h4>داشبورد و آمار برای دکتر</h4>
+          <ul>
+            <li>تعداد نوبت امروز، این هفته، این ماه.</li>
+            <li>نرخ لغو (user vs doctor)، no-show rate.</li>
+            <li>تعداد بیماران یکتا، بیماران تکراری (Retention).</li>
+            <li>ساعت‌های شلوغ و کم‌ترافیک براساس تاریخچه.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Admin / SaaS Owner -->
+      <div class="lane">
+        <div class="lane-header">
+          <div class="lane-title">
+            <span class="icon">🛠️</span>
+            Lane: Admin / صاحب SaaS
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            Control & Insight
+          </div>
+        </div>
+        <div class="lane-body">
+          <h4>قابلیت‌های Admin کلینیک</h4>
+          <ul>
+            <li>ساخت و مدیریت دکترها، تنظیمات کلینیک.</li>
+            <li>مشاهده پرداخت‌ها، تراکنش‌ها، Refundها.</li>
+            <li>گزارش تعداد نوبت‌ها، وضعیت لغو، کاربرهای فعال.</li>
+          </ul>
+
+          <h4>قابلیت‌های صاحب SaaS (سطح بالاتر)</h4>
+          <ul>
+            <li>مدیریت کلینیک‌ها، پلن‌ها، قیمت‌گذاری.</li>
+            <li>مانیتورینگ مصرف هر کلینیک نسبت به پلن (appointments, sms, doctors).</li>
+            <li>داشبورد درآمد ماهانه (MRR)، رشد، churn.</li>
+            <li>کنترل کیفیت: خطاهای سیستم، کلینیک‌های مشکل‌دار، هشدارها.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SaaS & Future -->
+    <section>
+      <div class="section-title">
+        <span class="icon">📊</span>
+        آنالیتیکس، مانیتورینگ و آینده سیستم
+      </div>
+
+      <div class="grid-2">
+        <div class="card soft">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">📈</span>
+              Analytics & KPI
+            </div>
+            <div class="pill green">
+              <span class="dot"></span>
+              Product Health
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="list-compact">
+              <li>Aggregation شبانه در n8n برای ساخت جدول‌های Summary گزارش.</li>
+              <li>نمودار درآمد، تعداد نوبت، کاربران فعال، نرخ لغو، نرخ بازگشت User.</li>
+              <li>KPIهای کلیدی:  
+                – Average Revenue Per Clinic  
+                – Average Revenue Per Doctor  
+                – Appointment Success Rate
+              </li>
+              <li>ساده نگه داشتن Queryها، جلو بردن complexity بعد از تثبیت Core.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon">🚀</span>
+              Future Modules / Placeholder
+            </div>
+            <div class="pill purple">
+              <span class="dot"></span>
+              Extensibility
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="list-compact">
+              <li>ماژول مشاوره آنلاین (ویزیت ویدئویی / چت) روی همان موتور اسلات‌ها.</li>
+              <li>اتصال به سیستم پرونده الکترونیک سلامت (فایل‌ها، نسخه‌ها، آزمایش‌ها).</li>
+              <li>API عمومی برای اپ موبایل و Integration با سیستم‌های دیگر.</li>
+              <li>ماژول کمپین: ارسال پیام‌های هدفمند به بیماران براساس سابقه مراجعه.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-note">
+      <div>
+        🔴 مسیر قرمز: Auth → Booking → Payment → Cancel → Refund  
+        هر تغییری توی این Flow باید نسخه‌دار و تست‌شده باشد، وگرنه سیستم روی هواست.
+      </div>
+      <div>
+        این نقشه راه برای تیم ۲–۳ نفره است:  
+        تو روی n8n، همکار روی Frontend، و جای رشد برای ماژول‌های بعدی باز گذاشته شده.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

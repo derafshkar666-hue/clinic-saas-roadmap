@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clinic SaaS · جمع‌بندی نهایی · جداول، APIها، بایدها و نبایدها</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --card: #020617;
+      --card-soft: #030712;
+      --border: #1e293b;
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-2: #a855f7;
+      --accent-3: #22c55e;
+      --danger: #f97373;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    h1 span.badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      background: rgba(15,23,42,0.85);
+      color: var(--accent);
+    }
+
+    .header-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.75);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+    }
+
+    .chip span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.icon {
+      font-size: 18px;
+    }
+
+    .phase-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .phase-wrap { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .phase-card {
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(2,6,23,0.99));
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .phase-overlay {
+      position: absolute;
+      inset-inline-start: -20px;
+      inset-block-start: -20px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, rgba(56,189,248,0.11), transparent 65%);
+      pointer-events: none;
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phase-main-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phase-badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .phase-badge span.num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .phase-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phase-title span.icon { font-size: 18px; }
+
+    .phase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .phase-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--text-soft);
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+
+    .pill.blue span.dot   { background: var(--accent); }
+    .pill.green span.dot  { background: var(--accent-3); }
+    .pill.purple span.dot { background: var(--accent-2); }
+    .pill.red span.dot    { background: var(--danger); }
+
+    .phase-body {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .phase-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .phase-columns { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .sub-card {
+      border-radius: 12px;
+      border: 1px solid rgba(30,64,175,0.6);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.06), rgba(15,23,42,0.95));
+      padding: 8px 10px 9px;
+    }
+
+    .sub-card.alt {
+      border-color: rgba(148,163,184,0.5);
+      background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(2,6,23,0.98));
+    }
+
+    .sub-title {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #cbd5f5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-title span.icon { font-size: 14px; }
+
+    .sub-body ul {
+      margin: 0;
+      padding-right: 14px;
+      list-style: disc;
+    }
+
+    .sub-body li { margin-bottom: 2px; }
+
+    .sub-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      background: rgba(15,23,42,0.9);
+      padding: 1px 4px;
+      border-radius: 6px;
+      border: 1px solid rgba(30,64,175,0.5);
+    }
+
+    .note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #e5e7eb;
+      background: rgba(185,28,28,0.12);
+      border-radius: 10px;
+      border: 1px solid rgba(248,113,113,0.45);
+      padding: 5px 7px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Priority tags */
+    .priority-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 4px;
+    }
+    .priority-tag span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+    }
+    .priority-critical span.dot { background: #f97373; }
+    .priority-high span.dot     { background: #fb923c; }
+    .priority-medium span.dot   { background: #eab308; }
+    .priority-low span.dot      { background: #22c55e; }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <div class="tagline">Final Map · DB Tables · APIs · Do & Don't</div>
+      <h1>
+        جمع‌بندی نهایی سیستم نوبت‌دهی SaaS
+        <span class="badge">چک‌لیست جداول، APIها و باید/نبایدها</span>
+      </h1>
+      <div class="header-sub">
+        <div>
+          این سند آخر، لیست چیزهایی‌ست که <strong>باید واقعاً بسازی</strong>؛ نه فانتزی، نه حرف. اگر چیزی این‌جا نیست، ۹۰٪ مواقع یا اضافی است یا باید بعد از لانچ بهش فکر کنی.
+        </div>
+        <div class="chips">
+          <div class="chip"><span class="dot"></span> DB Schema Priorities</div>
+          <div class="chip"><span class="dot"></span> API Surface</div>
+          <div class="chip"><span class="dot"></span> Essential vs Non-essential</div>
+          <div class="chip"><span class="dot"></span> Product & Tech Rules</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: DB Tables -->
+    <div class="section-title">
+      <span class="icon">🗄️</span>
+      بخش ۱ – تمام جداول دیتابیس با درجه‌بندی اهمیت
+    </div>
+
+    <div class="phase-wrap">
+      <!-- Critical tables -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">DB-1</span> Critical Core
+            </div>
+            <div class="phase-title">
+              <span class="icon">🔥</span>
+              جداول حیاتی (بدون این‌ها سیستم وجود ندارد)
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Auth</span>
+              <span class="phase-tag">Multi-Clinic</span>
+              <span class="phase-tag">Appointments</span>
+            </div>
+          </div>
+          <div class="pill red">
+            <span class="dot"></span>
+            این‌ها باید اول ساخته و پایدار شوند؛ هرچیز دیگری بعد از این است
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🏥</span> کلینیک‌ها و کاربران</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>clinics</strong>
+                    <span class="priority-tag priority-critical"><span class="dot"></span>خیلی مهم</span>
+                    <br />
+                    <code>id, name, subdomain, plan_id, status, created_at</code>
+                    <br />هویت هر کلینیک و اتصال به پلن SaaS.
+                  </li>
+                  <li>
+                    <strong>users</strong>
+                    <span class="priority-tag priority-critical"><span class="dot"></span>خیلی مهم</span>
+                    <br />
+                    <code>id, clinic_id, name, mobile, email, role, password_hash, status, created_at</code>
+                    <br />تمام userها (مریض، دکتر، admin کلینیک، saas_admin) در یک جدول.
+                  </li>
+                  <li>
+                    <strong>doctors</strong>
+                    <span class="priority-tag priority-critical"><span class="dot"></span>خیلی مهم</span>
+                    <br />
+                    <code>id, user_id, clinic_id, specialty, bio, is_active</code>
+                    <br />اطلاعات تکمیلی دکترها؛ user دکتر را به کلینیک وصل می‌کند.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">📅</span> نوبت‌دهی و وضعیت آن</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>appointment_slots</strong>
+                    <span class="priority-tag priority-critical"><span class="dot"></span>خیلی مهم</span>
+                    <br />
+                    <code>id, clinic_id, doctor_id, date, start_time, end_time, capacity, reserved_count, status</code>
+                    <br />اسلات‌های قابل رزرو برای هر دکتر.
+                  </li>
+                  <li>
+                    <strong>appointments</strong>
+                    <span class="priority-tag priority-critical"><span class="dot"></span>خیلی مهم</span>
+                    <br />
+                    <code>id, clinic_id, user_id, doctor_id, slot_id, status, price, payment_status, cancel_reason, created_at</code>
+                    <br />هر رزرو نوبت با وضعیت پرداخت و لغو.
+                  </li>
+                  <li>
+                    <strong>wallets</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, user_id, balance, currency, updated_at</code>
+                    <br />کیف پول کاربران برای Refund و استفاده در رزروهای بعدی.
+                  </li>
+                  <li>
+                    <strong>transactions</strong>
+                    <span class="priority-tag priority-critical"><span class="dot"></span>خیلی مهم</span>
+                    <br />
+                    <code>id, user_id, clinic_id, type, amount, status, gateway_ref, appointment_id, meta_json, created_at</code>
+                    <br />منبع اصلی حقیقت برای پول (پرداخت، شارژ، Refund).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            اگر <code>appointments</code>، <code>transactions</code> و <code>users</code> را درست طراحی نکنی، بقیه سیستم هرچقدر هم قشنگ باشد، فقط یک UI توخالی است.
+          </div>
+        </div>
+      </div>
+
+      <!-- High priority tables -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">DB-2</span> High Priority
+            </div>
+            <div class="phase-title">
+              <span class="icon">📡</span>
+              جداول مهم (برای لانچ جدی لازم‌اند)
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Messaging</span>
+              <span class="phase-tag">Plans</span>
+              <span class="phase-tag">Stats</span>
+            </div>
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            این‌ها لازمه تا سیستم شبیه یک محصول SaaS взросл کار کند، نه یک پروژه تمرینی
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">✉️</span> پیام‌رسانی و Templateها</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>messages</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, clinic_id, to_user_id, to_doctor_id, channel, template_key, content, status, error_message, created_at</code>
+                    <br />Log تمام SMS/ایمیل/In-App برای Debug و تاریخچه.
+                  </li>
+                  <li>
+                    <strong>message_templates</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, clinic_id (nullable for global), key, channel, body, variables_json, is_active</code>
+                    <br />Templateهای قابل ویرایش بدون تغییر Workflow.
+                  </li>
+                  <li>
+                    <strong>notification_preferences</strong>
+                    <span class="priority-tag priority-medium"><span class="dot"></span>متوسط</span>
+                    <br />
+                    <code>id, user_id, event_key, via_sms, via_email, via_inapp</code>
+                    <br />تنظیمات کاربر برای دریافت نوتیفیکیشن (برای نسخهٔ حرفه‌ای‌تر).
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">📊</span> SaaS، پلن‌ها و Summary آمار</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>plans</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, name, price_monthly, max_doctors, max_appointments, sms_limit, features_json</code>
+                    <br />پلن‌های فروش SaaS (Basic, Pro, ...).
+                  </li>
+                  <li>
+                    <strong>subscriptions</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, clinic_id, plan_id, start_date, end_date, status</code>
+                    <br />اشتراک هر کلینیک؛ پایه لایسنس و محدودیت‌ها.
+                  </li>
+                  <li>
+                    <strong>daily_clinic_stats</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, clinic_id, date, total_appointments, cancelled, finished, revenue, new_users</code>
+                    <br />خلاصه روزانه برای داشبورد و گزارش‌ها.
+                  </li>
+                  <li>
+                    <strong>doctor_stats_daily</strong>
+                    <span class="priority-tag priority-medium"><span class="dot"></span>متوسط</span>
+                    <br />
+                    <code>id, doctor_id, date, total_appointments, cancelled, finished, no_show</code>
+                    <br />آمار per doctor برای داشبورد پزشک.
+                  </li>
+                  <li>
+                    <strong>clinic_usage_monthly</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, clinic_id, month, appointments_count, sms_count, doctors_count</code>
+                    <br />برای اعمال Limit پلن‌ها و گزارش مصرف.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            بدون <code>plans</code>، <code>subscriptions</code> و جدول‌های Summary، محصولت SaaS نیست؛ فقط یک سیستم نوبت‌دهی تک‌کلینیک است.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medium/Low priority tables -->
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">DB-3</span> Medium Priority
+            </div>
+            <div class="phase-title">
+              <span class="icon">📚</span>
+              جداول متوسط (برای نسخه ۱ خوب است داشته باشی، اما می‌شود لانچ را کمی عقب انداخت)
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Reviews</span>
+              <span class="phase-tag">Health Logs</span>
+              <span class="phase-tag">Audit</span>
+            </div>
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            این‌ها سیستم را حرفه‌ای‌تر می‌کنند، اما برای MVP هم بدون‌شان می‌توانی زنده بمانی
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">⭐</span> Review و پرونده سلامت ساده</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>doctor_reviews</strong>
+                    <span class="priority-tag priority-medium"><span class="dot"></span>متوسط</span>
+                    <br />
+                    <code>id, clinic_id, doctor_id, user_id, rating, comment, created_at, is_public</code>
+                    <br />برای امتیاز و نظر بیماران درباره پزشک.
+                  </li>
+                  <li>
+                    <strong>user_records</strong>
+                    <span class="priority-tag priority-medium"><span class="dot"></span>متوسط</span>
+                    <br />
+                    <code>id, user_id, clinic_id, type, title, file_url, meta_json, created_at</code>
+                    <br />پرونده‌های ساده (نسخه، آزمایش، فایل‌ها).
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🩺</span> مانیتورینگ، خطا و health</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>error_logs</strong>
+                    <span class="priority-tag priority-high"><span class="dot"></span>مهم</span>
+                    <br />
+                    <code>id, workflow_name, endpoint, payload_snapshot, error_message, created_at</code>
+                    <br />برای Error Pipeline n8n؛ پیدا کردن باگ‌های Production.
+                  </li>
+                  <li>
+                    <strong>system_health_log</strong>
+                    <span class="priority-tag priority-medium"><span class="dot"></span>متوسط</span>
+                    <br />
+                    <code>id, check_time, db_ok, sms_ok, email_ok, payment_ok, notes</code>
+                    <br />نتایج Health Check دوره‌ای.
+                  </li>
+                  <li>
+                    <strong>audit_logs</strong>
+                    <span class="priority-tag priority-medium"><span class="dot"></span>متوسط</span>
+                    <br />
+                    <code>id, user_id, clinic_id, action, entity_type, entity_id, meta_json, created_at</code>
+                    <br />Trace actions حساس (مثل ساخت دکتر، تغییر پلن).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            اگر تیم کوچک است، می‌توانی <code>audit_logs</code> را برای نسخه اول حذف کنی، اما <code>error_logs</code> را حذف کنی یعنی خودکشی.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">DB-4</span> Low / Future
+            </div>
+            <div class="phase-title">
+              <span class="icon">🌱</span>
+              جداول کم‌اولویت / آینده
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Online Consult</span>
+              <span class="phase-tag">API Keys</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            اگر الان سراغ این‌ها بروی، از اصل کار پرت می‌شوی
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🎥</span> مشاوره آنلاین و جلسه‌ها</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>online_sessions</strong>
+                    <span class="priority-tag priority-low"><span class="dot"></span>کم‌اولویت</span>
+                    <br />
+                    <code>id, appointment_id, provider, join_url_user, join_url_doctor, status, started_at, ended_at</code>
+                    <br />برای آیندهٔ ویزیت آنلاین؛ الان فقط تو طراحی نگه دار، نساز.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🔑</span> Public API / Integration</div>
+              <div class="sub-body">
+                <ul>
+                  <li>
+                    <strong>api_keys</strong>
+                    <span class="priority-tag priority-low"><span class="dot"></span>کم‌اولویت</span>
+                    <br />
+                    <code>id, clinic_id, key, scopes_json, status, created_at</code>
+                    <br />وقتی خواستی Public API رسمی بدهی، این لازم می‌شود.
+                  </li>
+                  <li>
+                    <strong>webhooks_outgoing</strong>
+                    <span class="priority-tag priority-low"><span class="dot"></span>کم‌اولویت</span>
+                    <br />
+                    <code>id, clinic_id, event_key, target_url, is_active</code>
+                    <br />برای اطلاع‌رسانی به سیستم‌های دیگر کلینیک‌ها.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            MVP یعنی این جدول‌ها فقط توی «نقشه» باشند، نه توی دیتابیس واقعی؛ الان وقت فیچرهای لوکس نیست.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: APIs -->
+    <div class="section-title">
+      <span class="icon">🔌</span>
+      بخش ۲ – لیست APIهای اصلی با درجه اهمیت
+    </div>
+
+    <div class="phase-wrap">
+      <!-- Auth & User APIs -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">API-1</span> Auth & Users
+            </div>
+            <div class="phase-title">
+              <span class="icon">🔑</span>
+              احراز هویت، نقش‌ها و پروفایل
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Critical</span>
+              <span class="phase-tag">JWT</span>
+            </div>
+          </div>
+          <div class="pill red">
+            <span class="dot"></span>
+            اگر این لایه شل باشد، کل سیستم از نظر امنیتی شوخی است
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">📲</span> Auth (خیلی مهم)</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>POST /api/v1/auth/register</strong>
+                    <br />ثبت‌نام User (مریض). Priority: <strong>خیلی مهم</strong></li>
+                  <li><strong>POST /api/v1/auth/login</strong>
+                    <br />لاگین همهٔ نقش‌ها با JWT. Priority: <strong>خیلی مهم</strong></li>
+                  <li><strong>POST /api/v1/auth/refresh</strong>
+                    <br />در صورت استفاده از Refresh Token. Priority: متوسط</li>
+                  <li><strong>POST /api/v1/auth/logout</strong>
+                    <br />Logout منطقی (سمت کلاینت+Blacklist در صورت نیاز). Priority: متوسط</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">👤</span> User / Doctor Management</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>GET /api/v1/me</strong>
+                    <br />دریافت پروفایل User/Doctor/Admin از JWT. Priority: مهم</li>
+                  <li><strong>PUT /api/v1/me</strong>
+                    <br />ویرایش پروفایل کاربر. Priority: متوسط</li>
+                  <li><strong>POST /api/v1/admin/doctors</strong>
+                    <br />ساخت دکتر توسط Admin کلینیک. Priority: خیلی مهم</li>
+                  <li><strong>GET /api/v1/admin/doctors</strong>
+                    <br />لیست دکترهای کلینیک برای Admin. Priority: مهم</li>
+                  <li><strong>PATCH /api/v1/admin/doctors/{id}</strong>
+                    <br />فعال/غیرفعال‌کردن دکتر. Priority: مهم</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            این APIها مستقیم روی Workflows <code>auth.*</code> و <code>admin.*</code> در n8n سوار می‌شوند؛ هیچ منطق بک‌اند بیرون از n8n نساز.
+          </div>
+        </div>
+      </div>
+
+      <!-- Appointments & Schedule APIs -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">API-2</span> Appointments
+            </div>
+            <div class="phase-title">
+              <span class="icon">📅</span>
+              نوبت‌دهی، اسلات‌ها، لغو
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Core Business</span>
+            </div>
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            این‌ها قلب بیزنس هستند؛ این‌جا باگ = از دست‌دادن اعتماد
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🕒</span> Slot & Schedule</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>POST /api/v1/doctor/shifts</strong>
+                    <br />تعریف شیفت و تولید اسلات‌ها. Priority: خیلی مهم</li>
+                  <li><strong>GET /api/v1/appointments/slots</strong>
+                    <br />لیست اسلات‌های قابل رزرو برای User. Priority: خیلی مهم</li>
+                  <li><strong>GET /api/v1/doctor/slots</strong>
+                    <br />مشاهده اسلات‌های دکتر برای خود دکتر. Priority: مهم</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">✅</span> رزرو / لغو / لیست نوبت‌ها</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>POST /api/v1/appointments/book</strong>
+                    <br />رزرو نوبت توسط User. Priority: خیلی مهم</li>
+                  <li><strong>POST /api/v1/appointments/cancel</strong>
+                    <br />لغو نوبت توسط User/Doctor/Admin. Priority: خیلی مهم</li>
+                  <li><strong>GET /api/v1/appointments/my</strong>
+                    <br />لیست نوبت‌های User. Priority: مهم</li>
+                  <li><strong>GET /api/v1/doctor/appointments</strong>
+                    <br />لیست نوبت‌های دکتر (فیلتر روز/هفته). Priority: مهم</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            Rules رزرو و لغو باید در n8n enforce شود (Double-booking، ظرفیت، Refund policy)، نه در Front.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-wrap">
+      <!-- Payments & Wallet APIs -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">API-3</span> Payments & Wallet
+            </div>
+            <div class="phase-title">
+              <span class="icon">💳</span>
+              پرداخت، کیف پول و Refund
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Money</span>
+            </div>
+          </div>
+          <div class="pill red">
+            <span class="dot"></span>
+            این بخش اگر اشتباه پیاده شود، مستقیم به پول مردم ضربه می‌زند
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🚀</span> پرداخت نوبت و اشتراک</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>POST /api/v1/payments/appointments/start</strong>
+                    <br />شروع پرداخت برای نوبت. Priority: خیلی مهم</li>
+                  <li><strong>POST /api/v1/payments/callback</strong>
+                    <br />Webhook درگاه پرداخت. Priority: خیلی مهم</li>
+                  <li><strong>POST /api/v1/payments/subscriptions/start</strong>
+                    <br />شروع پرداخت برای اشتراک کلینیک (SaaS). Priority: مهم</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">👛</span> کیف پول و تراکنش‌ها</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>GET /api/v1/wallet</strong>
+                    <br />نمایش موجودی کیف پول User. Priority: مهم</li>
+                  <li><strong>GET /api/v1/wallet/transactions</strong>
+                    <br />لیست تراکنش‌ها برای کاربر. Priority: مهم</li>
+                  <li><strong>POST /api/v1/wallet/topup/start</strong>
+                    <br />شارژ کیف پول (در صورت نیاز). Priority: متوسط</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            Refund مستقیم API عمومی لازم ندارد؛ توسط n8n وقتی نوبت Cancel می‌شود انجام می‌گیرد، اما Log آن توسط <code>transactions</code> و API Wallet دیده می‌شود.
+          </div>
+        </div>
+      </div>
+
+      <!-- Messaging, SaaS Admin, Analytics APIs -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">API-4</span> Messaging · SaaS · Analytics
+            </div>
+            <div class="phase-title">
+              <span class="icon">📈</span>
+              نوتیفیکیشن، داشبورد، مدیریت SaaS
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Nice but Needed</span>
+            </div>
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            این‌ها سیستم را تبدیل می‌کنند به «محصول» نه فقط «پنل نوبت‌دهی»
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">✉️</span> Messaging & Notifications</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>GET /api/v1/notifications</strong>
+                    <br />لیست نوتیفیکیشن In-App. Priority: مهم</li>
+                  <li><strong>POST /api/v1/notifications/read</strong>
+                    <br />مارک‌کردن پیام‌ها به‌عنوان خوانده‌شده. Priority: متوسط</li>
+                  <li><strong>GET /api/v1/admin/message-logs</strong>
+                    <br />دیدن Log پیام‌ها برای Admin کلینیک (اختیاری). Priority: کم</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🏢</span> Dashboards & SaaS Admin</div>
+              <div class="sub-body">
+                <ul>
+                  <li><strong>GET /api/v1/dashboard/user</strong>
+                    <br />KPIهای User (نوبت‌ها، مبلغ، دکترهای محبوب). Priority: متوسط</li>
+                  <li><strong>GET /api/v1/dashboard/doctor</strong>
+                    <br />KPIهای Doctor. Priority: مهم</li>
+                  <li><strong>GET /api/v1/dashboard/clinic-admin</strong>
+                    <br />آمار کلینیک. Priority: مهم</li>
+                  <li><strong>GET /api/v1/saas/clinics</strong>
+                    <br />لیست کلینیک‌ها برای SaaS Owner. Priority: مهم</li>
+                  <li><strong>POST /api/v1/saas/clinics</strong>
+                    <br />ساخت کلینیک جدید. Priority: مهم</li>
+                  <li><strong>GET /api/v1/saas/metrics</strong>
+                    <br />MRR، تعداد کلینیک‌ها، مصرف کلی. Priority: متوسط</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            برای MVP، ضروری‌ترین‌ها: <code>/dashboard/doctor</code> و <code>/dashboard/clinic-admin</code>. بقیه را می‌توانی فاز بعدی ببری.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: What to Do / Not Do -->
+    <div class="section-title">
+      <span class="icon">⚔️</span>
+      بخش ۳ – کارهایی که باید انجام بدهید / نباید انجام بدهید (ضروری و غیرضروری)
+    </div>
+
+    <div class="phase-wrap">
+      <!-- Do's -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">DO</span> Must-do
+            </div>
+            <div class="phase-title">
+              <span class="icon">✅</span>
+              کارهای ضروری (اگر نکنید، پروژه‌تان فقط روی کاغذ خوب است)
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Discipline</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            این‌ها لیست «باید» هستند، نه پیشنهاد اختیاری
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🧱</span> روی معماری و دیتابیس</div>
+              <div class="sub-body">
+                <ul>
+                  <li>اول <strong>جداول Critical</strong> را بساز: <code>clinics, users, doctors, appointment_slots, appointments, wallets, transactions</code>.</li>
+                  <li>از روز اول <strong>clinic_id</strong> را در همه‌جای core enforce کن؛ Multi-tenant را شوخی نگیر.</li>
+                  <li>برای پول، فقط و فقط به <code>transactions</code> و <code>wallets</code> اعتماد کن، نه به جمع‌زدن priceها در فرانت.</li>
+                  <li>قبل از نوشتن فرانت، <strong>یک داک ساده API</strong> بنویس و روی آن توافق کنید.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🧪</span> روی n8n و Flowها</div>
+              <div class="sub-body">
+                <ul>
+                  <li>برای <strong>هر Workflow مهم</strong> (رزرو، پرداخت، لغو، ساخت دکتر)، یک Node مشترک «Auth/Authorization» در ابتدای Flow بگذار.</li>
+                  <li>در n8n <strong>Error Handler مرکزی</strong> داشته باش؛ خطاها را بفرست به <code>error_logs</code> و Alert.</li>
+                  <li>اسم Workflowها را <strong>namespaceدار</strong> بگذار: <code>auth.login</code>، <code>appointments.book</code>، <code>payments.callback</code> و ...</li>
+                  <li>قبل از رفتن به Prod، چند <strong>سناریو تست انتها به انتها</strong> (E2E) با Postman/هرچیز دیگر برای خودت ثابت کن.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            اگر همین چهار مورد را جدی اجرا کنی، ۸۰٪ راه را درست رفتی؛ اگر نه، سیستم ظاهراً کار می‌کند ولی از درون پوسیده است.
+          </div>
+        </div>
+      </div>
+
+      <!-- Don'ts -->
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">DON'T</span> Anti-patterns
+            </div>
+            <div class="phase-title">
+              <span class="icon">⛔</span>
+              کارهایی که <strong>نباید</strong> انجام بدهید (اگر بکنید، بعداً خودتان را لعنت می‌کنید)
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Avoid</span>
+            </div>
+          </div>
+          <div class="pill red">
+            <span class="dot"></span>
+            این‌ها خط قرمز هستند، نه پیشنهاد
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🧨</span> اشتباهات معماری / فنی</div>
+              <div class="sub-body">
+                <ul>
+                  <li>منطق پرداخت، Refund، ظرفیت اسلات و Roleها را <strong>در فرانت</strong> پیاده نکن؛ فقط n8n.</li>
+                  <li>دیتابیس را بدون Index روی <code>clinic_id, doctor_id, date, status</code> رها نکن؛ در حجم واقعی، داشبوردت می‌میرد.</li>
+                  <li> n8n را <strong>بدون محدودیت دسترسی</strong> برای همهٔ اینترنت باز نگذار؛ UI n8n باید پشت VPN یا IP محدود باشد.</li>
+                  <li>تراکنش مالی را بدون ثبت در <code>transactions</code> انجام نده؛ حتی مبلغ‌های تستی.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🎭</span> اشتباهات محصولی / Scope</div>
+              <div class="sub-body">
+                <ul>
+                  <li>نسخه اول را با <strong>مشاوره آنلاین و EHR کامل</strong> خفه نکن؛ اول رزرو حضوری + پرداخت + داشبورد.</li>
+                  <li>قبل از اینکه Core فنی پایدار شود، سراغ <strong>انیمیشن، تم‌های عجیب، فیچرهای فانتزی</strong> نرو.</li>
+                  <li>به هر کلینیک فیچرهای متفاوت Hard-code نکن؛ از <code>plans.features_json</code> استفاده کن، نه ifهای کثیف همه‌جا.</li>
+                  <li>بدون Logging درست، سیستم را به مشتری نده؛ بعدش هر مشکل کوچک تبدیل می‌شود به کابوس Debug.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            اگر این Anti-patternها را رد نکنی، هجده ماه بعد مجبور می‌شوی همه‌چیز را دوباره بنویسی؛ الان سخت‌گیر باش تا بعداً راحت باشی.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Suggested execution order -->
+    <div class="section-title">
+      <span class="icon">📍</span>
+      بخش ۴ – پیشنهاد ترتیب اجرای کارها (برای تیم ۲–۳ نفره شما)
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">PLAN</span> Execution
+            </div>
+            <div class="phase-title">
+              <span class="icon">🗺️</span>
+              ترتیب منطقی پیاده‌سازی
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Team of 2–3</span>
+            </div>
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            این ترتیب را اگر به‌هم بزنی، فقط خودت را اذیت می‌کنی
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">1️⃣</span> مرحله ۱ – اسکلت</div>
+              <div class="sub-body">
+                <ul>
+                  <li>ساخت دیتابیس با جداول Critical.</li>
+                  <li>راه‌اندازی n8n و ساخت Workflows:
+                    <br />– <code>auth.register_user</code>  
+                    <br />– <code>auth.login</code>  
+                    <br />– <code>appointments.book</code> (بدون پرداخت)  
+                    <br />– <code>appointments.cancel</code></li>
+                  <li>در فرانت، فقط صفحات:
+                    <br />– Register / Login  
+                    <br />– Dashboard ساده User  
+                    <br />– لیست اسلات‌ها + رزرو.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">2️⃣</span> مرحله ۲ – پول، کیف پول، نوتیفیکیشن</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Workflows پرداخت و Callback درگاه را ببند.</li>
+                  <li>کیف پول و Refund را وصل کن (از نوبت Cancel).</li>
+                  <li>Workflow مرکزی <code>notifications.dispatch</code> را بساز و SMS/Email اصلی را راه بینداز.</li>
+                  <li>در فرانت:
+                    <br />– صفحه کیف پول  
+                    <br />– نمایش واضح وضعیت پرداخت / Refund.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="phase-columns" style="margin-top:10px;">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">3️⃣</span> مرحله ۳ – SaaS و داشبوردها</div>
+              <div class="sub-body">
+                <ul>
+                  <li>جداول <code>plans</code>، <code>subscriptions</code>، <code>daily_clinic_stats</code> و <code>clinic_usage_monthly</code> را بساز.</li>
+                  <li>Workflows:
+                    <br />– <code>saas.create_clinic</code>  
+                    <br />– <code>reporting.daily_aggregate</code>  
+                    <br />– <code>saas.usage_aggregate</code></li>
+                  <li>در فرانت:
+                    <br />– Dashboard Doctor  
+                    <br />– Dashboard Clinic Admin  
+                    <br />– Panel ساده برای SaaS Owner.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">4️⃣</span> مرحله ۴ – مانیتورینگ و فیچرهای متمایز</div>
+              <div class="sub-body">
+                <ul>
+                  <li>راه‌اندازی <code>monitoring.health_check</code> و <code>monitoring.error_pipeline</code>.</li>
+                  <li>اضافه‌کردن Review دکتر، Notification Center In-App، و پیشنهادهای ساده (بر اساس تاریخچه).</li>
+                  <li>از این به بعد، هر Feature جدید را:
+                    <br />– اول روی Staging تست کن  
+                    <br />– بعد روی چند کلینیک واقعی.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            اگر هم‌زمان همه‌چیز را بسازی، نتیجه یک کُپه فیچر نیمه‌کاره است؛ این ترتیب کمک می‌کند اول «چیز کارکردنی» داشته باشی، بعد خوشگل‌کاری.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-note">
+      <div>
+        این سند یعنی: لیست کامل آنچه باید بسازی + چیزهایی که باید فعلاً فراموش‌شان کنی. هر چیزی خارج از این، به احتمال زیاد حواس‌پرتی است.
+      </div>
+      <div>
+        قدم بعدی عاقلانه: یکی از APIهای Critical (مثلاً <code>POST /api/v1/appointments/book</code>) را انتخاب کن تا من Node به Node برای n8n طراحی‌اش کنم و از فاز حرف، وارد فاز اجرا شوی.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

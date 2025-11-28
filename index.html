@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clinic SaaS – نقشه راه</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+    }
+    .page {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    p.lead {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      padding: 14px 16px;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.12), #020617);
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+    .card p {
+      font-size: 13px;
+      margin: 0 0 10px;
+      color: #9ca3af;
+    }
+    .card a {
+      font-size: 13px;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    .card a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>نقشه راه سیستم نوبت‌دهی SaaS</h1>
+    <p class="lead">
+      این صفحه ورودی اصلی برای همهٔ داک‌های داخلی تیم است. از این‌جا می‌توانید تمام برگه‌های طراحی و نقشه راه را باز کنید.
+    </p>
+
+    <div class="cards">
+      <!-- فایل اولی / نقشه کلی -->
+      <div class="card">
+        <h2>نقشه کلی فازها (نسخه خلاصه)</h2>
+        <p>
+          نمای گرافیکی اولیه از کل فازها و جریان کلی سیستم؛ برای ارائه سریع به تیم و مدیران.
+        </p>
+        <!-- اگر اسم فایل‌ات چیز دیگری است، فقط این href را عوض کن -->
+        <a href="roadmap-main.html" target="_blank">باز کردن نقشه کلی</a>
+      </div>
+
+      <div class="card">
+        <h2>F0 تا F3 – هسته سیستم</h2>
+        <p>ثبت‌نام، لاگین، نوبت‌دهی اولیه، کیف پول پایه و ساختار نقش‌ها.</p>
+        <a href="roadmap-f0-f3.html" target="_blank">باز کردن این بخش</a>
+      </div>
+
+      <div class="card">
+        <h2>F4 تا F7 – پیام‌رسانی، آمار، SaaS، مانیتورینگ</h2>
+        <p>نوتیفیکیشن‌ها، داشبوردها، پلن‌ها، اشتراک‌ها و Health Monitoring.</p>
+        <a href="roadmap-f4-f7.html" target="_blank">باز کردن این بخش</a>
+      </div>
+
+      <div class="card">
+        <h2>معماری، نقش‌ها و فیچرهای متمایز</h2>
+        <p>نمای کلی سیستم، UX نقش‌ها، ماژول‌های آینده و خطوط راهنمای طراحی.</p>
+        <a href="roadmap-extra.html" target="_blank">باز کردن این بخش</a>
+      </div>
+
+      <div class="card">
+        <h2>دیتابیس، APIها و باید/نبایدها</h2>
+        <p>لیست جداول، APIهای مهم، کارهای حیاتی و خط قرمزهای فنی/محصولی.</p>
+        <a href="roadmap-db-api-final.html" target="_blank">باز کردن این بخش</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>نقشه راه گسترده F4 تا F7 · n8n Clinic SaaS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --card: #020617;
+      --card-soft: #030712;
+      --border: #1e293b;
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-2: #a855f7;
+      --accent-3: #22c55e;
+      --danger: #f97373;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    h1 span.badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      background: rgba(15,23,42,0.85);
+      color: var(--accent);
+    }
+
+    .header-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.75);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+    }
+
+    .chip span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.icon {
+      font-size: 18px;
+    }
+
+    /* Phase layout */
+    .phase-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .phase-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .phase-card {
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(2,6,23,0.99));
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .phase-overlay {
+      position: absolute;
+      inset-inline-start: -20px;
+      inset-block-start: -20px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, rgba(56,189,248,0.11), transparent 65%);
+      pointer-events: none;
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phase-main-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phase-badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .phase-badge span.num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .phase-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phase-title span.icon {
+      font-size: 18px;
+    }
+
+    .phase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .phase-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--text-soft);
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+
+    .pill.blue span.dot {
+      background: var(--accent);
+    }
+
+    .pill.green span.dot {
+      background: var(--accent-3);
+    }
+
+    .pill.purple span.dot {
+      background: var(--accent-2);
+    }
+
+    .pill.red span.dot {
+      background: var(--danger);
+    }
+
+    .phase-body {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .phase-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .phase-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .sub-card {
+      border-radius: 12px;
+      border: 1px solid rgba(30,64,175,0.6);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.06), rgba(15,23,42,0.95));
+      padding: 8px 10px 9px;
+    }
+
+    .sub-card.alt {
+      border-color: rgba(148,163,184,0.5);
+      background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(2,6,23,0.98));
+    }
+
+    .sub-title {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #cbd5f5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-title span.icon {
+      font-size: 14px;
+    }
+
+    .sub-body ul {
+      margin: 0;
+      padding-right: 14px;
+      list-style: disc;
+    }
+
+    .sub-body li {
+      margin-bottom: 2px;
+    }
+
+    .sub-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      background: rgba(15,23,42,0.9);
+      padding: 1px 4px;
+      border-radius: 6px;
+      border: 1px solid rgba(30,64,175,0.5);
+    }
+
+    .note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #e5e7eb;
+      background: rgba(185,28,28,0.12);
+      border-radius: 10px;
+      border: 1px solid rgba(248,113,113,0.45);
+      padding: 5px 7px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <div class="tagline">F4 — F7 · n8n + Web App · Clinic SaaS</div>
+      <h1>
+        نقشه راه گسترده فازهای F4 تا F7
+        <span class="badge">Messaging · Analytics · SaaS · Monitoring</span>
+      </h1>
+      <div class="header-sub">
+        <div>
+          این چهار فاز سیستم را از یک «نوبت‌دهی معمولی» تبدیل می‌کنند به یک محصول SaaS جدی که می‌شود رویش بیزنس ساخت.
+        </div>
+        <div class="chips">
+          <div class="chip"><span class="dot"></span> F4: Messaging & Notifications</div>
+          <div class="chip"><span class="dot"></span> F5: Analytics & Dashboards</div>
+          <div class="chip"><span class="dot"></span> F6: SaaS & Subscription</div>
+          <div class="chip"><span class="dot"></span> F7: Monitoring & Quality</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- F4 -->
+    <div class="section-title">
+      <span class="icon"✉️</span>
+      فاز F4 – پیام‌رسانی و نوتیفیکیشن (SMS / Email / In-App)
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F4</span> Messaging Engine
+            </div>
+            <div class="phase-title">
+              <span class="icon">📡</span>
+              Workflow مرکزی نوتیفیکیشن در n8n
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Triggers</span>
+              <span class="phase-tag">Templates</span>
+              <span class="phase-tag">Message Log</span>
+            </div>
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            اگر پیام‌ها نرسد، از نگاه کاربر یعنی «سیستم کار نکرد»
+          </div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🎯</span> رویدادهایی که نوتیفیکیشن می‌خواهند</div>
+              <div class="sub-body">
+                <ul>
+                  <li>ثبت‌نام موفق User (اختیاری: تایید موبایل با OTP).</li>
+                  <li>رزرو نوبت جدید (برای User و Doctor).</li>
+                  <li>یادآوری نوبت:
+                    <br>– ۲۴ ساعت قبل  
+                    <br>– ۲ ساعت قبل (در صورت نیاز)
+                  </li>
+                  <li>لغو نوبت:
+                    <br>– توسط User  
+                    <br>– توسط Doctor / Admin
+                  </li>
+                  <li>تغییر وضعیت پرداخت:
+                    <br>– موفق بودن پرداخت  
+                    <br>– برگشت پول به کیف پول (Refund)
+                  </li>
+                  <li>هشدارهای مربوط به SaaS:
+                    <br>– نزدیک شدن به سقف پلن  
+                    <br>– نزدیک شدن به اتمام اشتراک کلینیک
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">⚙️</span> طراحی Workflow مرکزی نوتیفیکیشن</div>
+              <div class="sub-body">
+                <ul>
+                  <li>یک Workflow عمومی مثل <code>notifications.dispatch</code>:
+                    <br>Input:
+                    <br>– <code>recipient_type</code>: user / doctor / admin  
+                    <br>– <code>recipient_id</code>  
+                    <br>– <code>channels</code>: [sms, email, inapp]  
+                    <br>– <code>template_key</code>  
+                    <br>– <code>payload</code> (متغیرهای داخل متن)
+                  </li>
+                  <li>Nodeها:
+                    <br>1. لود Template از جدول <code>message_templates</code>.  
+                    <br>2. Render متن با payload (مثلاً Function node).  
+                    <br>3. بر اساس <code>channels</code>، صدا زدن sub-workflowهای SMS / Email / In-App.  
+                    <br>4. ذخیره رکورد در <code>messages</code> با status اولیه = <code>queued/sent/failed</code>.
+                  </li>
+                  <li>Sub-workflow برای SMS:
+                    <br>– استفاده از Credential سرویس SMS  
+                    <br>– مدیریت خطا و Retry
+                  </li>
+                  <li>Sub-workflow برای Email:
+                    <br>– SMTP / Provider  
+                    <br>– قالب HTML ساده
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            به جای این‌که از هر Workflow مستقیماً SMS بفرستی، یک لایه‌ی مرکزی Notification بساز تا بعداً تغییر Provider و Template دردسر نشود.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F4</span> UX & Delivery
+            </div>
+            <div class="phase-title">
+              <span class="icon">💬</span>
+              In-App UI، تنظیمات و پایش ارسال‌ها
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">In-App Center</span>
+              <span class="phase-tag">Preferences</span>
+              <span class="phase-tag">Reliability</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            نوتیفیکیشن بدون UX خوب = اسپم
+          </div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🖥️</span> In-App Notification Center در فرانت</div>
+              <div class="sub-body">
+                <ul>
+                  <li>کامپوننت مشترک برای User و Doctor:
+                    <br>– Icon با Badge تعداد پیام خوانده‌نشده.  
+                    <br>– پَنل کشویی (Drawer) یا صفحه مستقل «پیام‌ها».
+                  </li>
+                  <li>APIها:
+                    <br>– <code>GET /api/notifications</code>: لیست پیام‌های آخر با Pagination.  
+                    <br>– <code>POST /api/notifications/read</code>: مارک‌کردن پیام به عنوان خوانده شده.
+                  </li>
+                  <li>سینک با جدول <code>messages</code>:
+                    <br>– channel = inapp  
+                    <br>– فیلد <code>is_read</code> برای هر پیام
+                  </li>
+                  <li>از روی این مرکز، User و Doctor حتی بدون SMS هم آپدیت می‌مانند.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">📊</span> پایش کیفیت ارسال و تنظیمات کاربر</div>
+              <div class="sub-body">
+                <ul>
+                  <li>منطق Retry در n8n:
+                    <br>– در صورت خطای موقت سرویس SMS، چند بار تلاش مجدد.  
+                    <br>– مارک نهایی به عنوان failed اگر چند بار پشت‌سرهم شکست خورد.
+                  </li>
+                  <li>جدول <code>message_log</code> / استفاده از همان <code>messages</code>:
+                    <br>– status: queued, sent, delivered?, failed  
+                    <br>– error_message برای Debug
+                  </li>
+                  <li>Preferences کاربر:
+                    <br>– User بتواند مشخص کند برای چه رویدادهایی SMS/Email بگیرد.  
+                    <br>– ذخیره در جدول <code>notification_preferences</code>.
+                  </li>
+                  <li>گزارش برای Admin:
+                    <br>– تعداد SMS مصرف‌شده، نرخ خطا، بیشترین Template استفاده شده.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر از اول Log درست نگیری، وقتی Provider SMS قاطی کند، هیچ‌چیزی برای Debug نداری؛ این یعنی توی Production می‌مانی توی برزخ.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F5 -->
+    <div class="section-title">
+      <span class="icon">📈</span>
+      فاز F5 – داشبورد و آمار (Analytics & Reporting)
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F5</span> Data Layer
+            </div>
+            <div class="phase-title">
+              <span class="icon">🧮</span>
+              Summary Tables و ETL در n8n
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Aggregation</span>
+              <span class="phase-tag">KPI Source</span>
+            </div>
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            بدون Summary، هر نمودار پیچیده = Query کند و افتضاح
+          </div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">⏱️</span> Workflowهای جمع‌آوری آمار (Scheduled)</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Workflow روزانه مثل <code>reporting.daily_aggregate</code>:
+                    <br>– Trigger: هر شب ساعت مشخص.  
+                    <br>– محاسبه برای هر کلینیک:
+                      <br>&nbsp;• تعداد نوبت‌های ثبت‌شده، لغو شده، انجام شده  
+                      <br>&nbsp;• درآمد روزانه (sum of successful appointment payments)  
+                      <br>&nbsp;• تعداد کاربران جدید
+                  </li>
+                  <li>خروجی را در جدول <code>daily_clinic_stats</code> ذخیره کن:
+                    <br><code>clinic_id, date, total_appointments, cancelled, finished, revenue, new_users</code>
+                  </li>
+                  <li>Workflow هفتگی/ماهیانه مشابه روی همین جدول Summary ساخته می‌شود.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">📊</span> KPIهای کلیدی و جداول Summary تکمیلی</div>
+              <div class="sub-body">
+                <ul>
+                  <li>جداول Summary پیشنهادی:
+                    <br>– <code>doctor_stats_daily</code>: آمار نوبت برای هر دکتر در هر روز.  
+                    <br>– <code>user_financials</code>: مجموع پرداخت هر کاربر، تعداد نوبت‌ها.  
+                    <br>– <code>subscription_stats</code>: MRR و وضعیت اشتراک کلینیک‌ها.
+                  </li>
+                  <li>KPIها:
+                    <br>– Average Revenue per Clinic  
+                    <br>– Average Revenue per Doctor  
+                    <br>– Appointment Success Rate = finished / booked  
+                    <br>– Cancellation Rate (by user / by doctor)
+                  </li>
+                  <li>این Summaryها، منبع تمام داشبوردها هستند؛ Dashboard نباید مستقیم روی جدول raw queryهای پیچیده بزند.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگه برای هر نمودار مستقیم بری روی <code>appointments</code> Query سنگین بزنی، روزی که دیتا زیاد بشه، داشبوردت لت‌وپار می‌شه.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F5</span> Dashboards
+            </div>
+            <div class="phase-title">
+              <span class="icon">📉</span>
+              داشبورد Admin، Doctor و User
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Role-based</span>
+              <span class="phase-tag">Charts</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            آمار بدون هدف = نمودارهای خوشگلِ بی‌فایده
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🛠️</span> داشبورد Admin کلینیک / صاحب SaaS</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Admin کلینیک:
+                    <br>– کارت‌ها:
+                      <br>&nbsp;• درآمد این ماه  
+                      <br>&nbsp;• تعداد نوبت‌های امروز  
+                      <br>&nbsp;• تعداد دکترهای فعال  
+                      <br>&nbsp;• کاربران جدید این هفته
+                    <br>– نمودار:
+                      <br>&nbsp;• Line chart درآمد روزانه/ماهانه  
+                      <br>&nbsp;• Bar chart تعداد نوبت به تفکیک دکتر
+                  </li>
+                  <li>صاحب SaaS (سطح بالاتر):
+                    <br>– لیست کلینیک‌ها با شرایط: active, trial, suspended  
+                    <br>– MRR (ماهانه) و رشد  
+                    <br>– نمودار تعداد کل نوبت‌ها و Active Clinics در طول زمان
+                  </li>
+                  <li>همه‌ی این‌ها باید روی Summary Tables سوار شوند، نه Query خام.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🩺</span> داشبورد Doctor و User</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Doctor Dashboard:
+                    <br>– نوبت‌های امروز (لیست)  
+                    <br>– تعداد نوبت این هفته و این ماه  
+                    <br>– no-show rate (عدم حضور بیمار)  
+                    <br>– لیست بیماران تکراری (Retention)
+                  </li>
+                  <li>User Dashboard:
+                    <br>– تعداد کل نوبت‌ها  
+                    <br>– مجموع مبلغ پرداخت‌شده  
+                    <br>– لیست پزشکان مورد علاقه (بیشترین مراجعه)  
+                    <br>– پیشنهاد اسلات‌های محبوب بر اساس تاریخچه خود کاربر
+                  </li>
+                  <li>APIها ساده: مثلاً <code>/api/dashboard/doctor</code> خروجی JSON آماده برای نمودار.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            داشبورد خوب باید «تصمیم» بده، نه این‌که فقط «اطلاعات» بریزه روی سر کاربر.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F6 -->
+    <div class="section-title">
+      <span class="icon">🏢</span>
+      فاز F6 – SaaS & Subscription (چندین کلینیک، پلن‌ها، درآمد)
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F6</span> Clinic Lifecycle
+            </div>
+            <div class="phase-title">
+              <span class="icon">🏥</span>
+              ساخت کلینیک، پلن‌ها و اشتراک‌ها
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Multi-Clinic</span>
+              <span class="phase-tag">Plans</span>
+              <span class="phase-tag">Billing</span>
+            </div>
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            این‌جا سیستم از «سفارش پروژه» تبدیل می‌شود به «محصول SaaS»
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">➕</span> Workflow: ساخت کلینیک جدید</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Endpoint (فقط SaaS Admin): <code>POST /api/saas/clinics</code>.</li>
+                  <li>Input:
+                    <br>– نام کلینیک  
+                    <br>– subdomain پیشنهادی  
+                    <br>– plan_id  
+                    <br>– اطلاعات تماس
+                  </li>
+                  <li>Nodeها:
+                    <br>1. Validate subdomain (unique).  
+                    <br>2. Insert در <code>clinics</code> با وضعیت <code>active/trial</code>.  
+                    <br>3. ساخت <code>clinic_admin</code> (user) برای همان کلینیک.  
+                    <br>4. ساخت رکورد در <code>subscriptions</code> با تاریخ شروع/پایان.  
+                    <br>5. ارسال Email/SMS خوشامد برای Admin کلینیک.
+                  </li>
+                  <li>توافق مهم: همه‌ی درخواست‌های بعدی از آن کلینیک با subdomain اختصاصی می‌آید → map به <code>clinic_id</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">📜</span> پلن‌ها و تمدید اشتراک</div>
+              <div class="sub-body">
+                <ul>
+                  <li>جدول <code>plans</code>:
+                    <br><code>id, name, price_monthly, max_doctors, max_appointments, sms_limit, features_json</code>
+                  </li>
+                  <li><code>subscriptions</code>:
+                    <br><code>id, clinic_id, plan_id, start_date, end_date, status</code>
+                  </li>
+                  <li>Workflow <code>saas.renew_subscriptions</code> (Cron):
+                    <br>– پیدا کردن subscriptionهایی که نزدیک پایان هستند.  
+                    <br>– ارسال Reminder به Admin کلینیک.  
+                    <br>– در صورت پرداخت موفق، تمدید تاریخ‌ها.  
+                    <br>– در صورت عدم تمدید، تغییر status کلینیک به <code>suspended</code> و محدود کردن دسترسی.
+                  </li>
+                  <li>درگاه پرداخت برای اشتراک SaaS هم از همان موتور F3 استفاده می‌شود، فقط با type متفاوت.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر لاجیک SaaS را روی کدهای مربوط به یک کلینیک Hard-code کنی، بعداً بزرگ شدن محصولت عملاً غیرممکن می‌شود.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F6</span> Usage & Limits
+            </div>
+            <div class="phase-title">
+              <span class="icon">📏</span>
+              پایش مصرف و اعمال محدودیت‌ها
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Usage Tracking</span>
+              <span class="phase-tag">Enforcement</span>
+            </div>
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            مدل پلن بدون Limit واقعی = خودکشی مالی
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">📊</span> Tracking مصرف برای هر کلینیک</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Workflow دوره‌ای <code>saas.usage_aggregate</code>:
+                    <br>– شمارش تعداد نوبت‌ها در ماه جاری برای هر کلینیک.  
+                    <br>– شمارش تعداد SMS ارسال‌شده.  
+                    <br>– شمارش تعداد دکترهای فعال.
+                  </li>
+                  <li>ذخیره در جدول <code>clinic_usage_monthly</code>:
+                    <br><code>clinic_id, month, appointments_count, sms_count, doctors_count</code>
+                  </li>
+                  <li>مقایسه با <code>plans</code>:
+                    <br>– اگر نزدیک سقف: فلگ <code>near_limit</code> برای نمایش هشدار.  
+                    <br>– اگر عبور از سقف: فلگ <code>over_limit</code> برای اعمال محدودیت.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🚧</span> اعمال محدودیت و UX آن</div>
+              <div class="sub-body">
+                <ul>
+                  <li>وقتی کلینیک over_limit شد:
+                    <br>– جلوگیری از ایجاد نوبت جدید (Booking) و نمایش پیام واضح.  
+                    <br>– همچنان نمایش نوبت‌های قبلی و امکان مدیریت آن‌ها.  
+                    <br>– پیشنهاد Upgrade پلن.
+                  </li>
+                  <li>Endpoint سمت فرانت قبل از اکشن‌های سنگین:
+                    <br>– می‌توانی یک API مثل <code>/api/saas/status</code> داشته باشی که وضعیت پلن و Limit را برگرداند.
+                  </li>
+                  <li>سیاست شفاف:
+                    <br>– حد مجاز را در UI Admin کلینیک نمایش بده تا غافلگیر نشوند.  
+                    <br>– نگذار سیستم ناگهان بدون توضیح خطا بدهد.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر Limitها را نرم و بدون شفافیت پیاده کنی، از دید مشتری SaaS یعنی «سیستم بی‌ثبات و ناامن».
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F7 -->
+    <div class="section-title">
+      <span class="icon">🧯</span>
+      فاز F7 – مانیتورینگ، لاگینگ، کیفیت (Health & Reliability)
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F7</span> Monitoring
+            </div>
+            <div class="phase-title">
+              <span class="icon">📡</span>
+              مانیتورینگ Workflowها و Alertها
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Health Checks</span>
+              <span class="phase-tag">Error Pipeline</span>
+            </div>
+          </div>
+          <div class="pill red">
+            <span class="dot"></span>
+            سیستم بدون مانیتورینگ = بمب ساعتی
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🩺</span> Health Check و Availability</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Workflow ساده <code>monitoring.health_check</code>:
+                    <br>– Cron هر ۵ دقیقه.  
+                    <br>– چک اتصال به DB، سرویس SMS، Email، Payment.  
+                    <br>– ثبت نتیجه در جدول <code>system_health_log</code>.
+                  </li>
+                  <li>ریسپانس ساده برای Load Balancer / Uptime Robot:
+                    <br>– Endpoint <code>/health</code> که وضعیت کلی را از آخرین Health Log بخواند.
+                  </li>
+                  <li>اگر بیشتر از X بار متوالی fail شد → تریگر Alert برای تیم فنی (تلگرام/ایمیل).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🚨</span> Error Handling و Alert برای Flowهای حیاتی</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Flowهای حیاتی:
+                    <br>– <code>appointments.book</code>  
+                    <br>– <code>payments.callback</code>  
+                    <br>– <code>saas.create_clinic</code>
+                  </li>
+                  <li>در هر کدام:
+                    <br>– Catch Node برای خطا در انتها.  
+                    <br>– ارسال پیام خطا (با context) به Workflow <code>monitoring.error_pipeline</code>.
+                  </li>
+                  <li><code>monitoring.error_pipeline</code>:
+                    <br>– ذخیره خطا در جدول <code>error_logs</code> (workflow_name, payload, error_message).  
+                    <br>– ارسال Alert به کانال تلگرام/Slack/Email مخصوص فنی.  
+                    <br>– دسته‌بندی خطاها (مثلاً پرداخت، دیتابیس، Provider خارجی).
+                  </li>
+                  <li>بعداً می‌توانی روی <code>error_logs</code> تحلیل بسازی تا نقاط ضعیف سیستم را بفهمی.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            بدون Error Pipeline مرکزی، هر باگ در n8n تبدیل می‌شود به «کاربر زنگ زد گفت کار نکرد»؛ این یعنی مدیریت آتش‌سوزی دائمی.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">F7</span> Quality
+            </div>
+            <div class="phase-title">
+              <span class="icon">🧪</span>
+              تست انتها‌به‌انتها، استیجینگ، بک‌آپ
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">E2E Tests</span>
+              <span class="phase-tag">Staging</span>
+              <span class="phase-tag">Backups</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            بدون این‌ها، هر تغییر کوچک می‌تواند سیستم را نابود کند
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🧪</span> سناریوهای تست End-to-End</div>
+              <div class="sub-body">
+                <ul>
+                  <li>سناریوی کامل User:
+                    <br>1. Register  
+                    <br>2. Login  
+                    <br>3. Book Appointment  
+                    <br>4. Pay (Gateway Mock)  
+                    <br>5. Receive Notification  
+                    <br>6. Cancel + Refund به کیف پول
+                  </li>
+                  <li>سناریوی Doctor:
+                    <br>1. Login  
+                    <br>2. ایجاد شیفت و اسلات  
+                    <br>3. مشاهده نوبت‌های امروز  
+                    <br>4. لغو یک نوبت و دیدن اینکه Refund درست انجام شده
+                  </li>
+                  <li>سناریوی SaaS Admin:
+                    <br>1. ساخت کلینیک جدید  
+                    <br>2. ثبت‌نام دکتر  
+                    <br>3. مصرف بخشی از Limitها  
+                    <br>4. تغییر پلن و چک‌کردن اعمال Limit جدید
+                  </li>
+                  <li>این تست‌ها می‌توانند با ابزار خارجی (مثلاً Postman Collection / Cypress برای UI) نوشته شوند و روی n8n APIها سوار شوند.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🗃️</span> استیجینگ، مهاجرت دیتابیس، بک‌آپ</div>
+              <div class="sub-body">
+                <ul>
+                  <li>محیط Staging:
+                    <br>– یک n8n جدا + DB جدا  
+                    <br>– برای تست Featureهای جدید قبل از Prod
+                  </li>
+                  <li>Migration دیتابیس:
+                    <br>– حتی اگر الان کوچکی، ساختار DB را ورژن‌دار نگه‌دار.  
+                    <br>– تغییرات عظیم (مثلاً جدول Subscription) را روی Staging تست کن.
+                  </li>
+                  <li>Backup:
+                    <br>– Backup دوره‌ای DB (روزانه).  
+                    <br>– اسکریپت Restore تست‌شده (فقط Backup بدون تست Restore شوخی است).
+                  </li>
+                  <li>Policy Release:
+                    <br>– Feature جدید اول روی بخشی از کلینیک‌ها فعال شود (در آینده با Feature Flag).  
+                    <br>– Log دقیق قبل/بعد برای رصد اثر Feature.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر همه‌چیز را مستقیم روی Prod تست کنی، پروژه‌ات هرگز «محصول حرفه‌ای» محسوب نمی‌شود؛ فقط یک اسکریپت آزمایشی آنلاین است.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-note">
+      <div>
+        از F4 تا F7، سیستم تو از یک ابزار ساده رزرو، تبدیل می‌شود به محصول SaaS مانیتورینگ‌شده، قابل‌فروش و قابل‌مقیاس.
+      </div>
+      <div>
+        قدم منطقی بعدی: یکی از Flowهای Critical (مثلاً <code>notifications.dispatch</code> یا <code>saas.usage_aggregate</code>) را انتخاب کن تا Node به Node برای n8n طراحی‌اش کنیم.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

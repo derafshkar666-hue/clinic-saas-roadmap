@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>نقشه راه تکمیلی · معماری، نقش‌ها، فیچرهای متمایز و کیفیت</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --card: #020617;
+      --card-soft: #030712;
+      --border: #1e293b;
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-2: #a855f7;
+      --accent-3: #22c55e;
+      --danger: #f97373;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    h1 span.badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      background: rgba(15,23,42,0.85);
+      color: var(--accent);
+    }
+
+    .header-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.75);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+    }
+
+    .chip span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.icon {
+      font-size: 18px;
+    }
+
+    /* Generic Phase layout (استفاده برای بخش‌های مختلف) */
+    .phase-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .phase-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .phase-card {
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(2,6,23,0.99));
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .phase-overlay {
+      position: absolute;
+      inset-inline-start: -20px;
+      inset-block-start: -20px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, rgba(56,189,248,0.11), transparent 65%);
+      pointer-events: none;
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phase-main-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phase-badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .phase-badge span.num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .phase-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phase-title span.icon {
+      font-size: 18px;
+    }
+
+    .phase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .phase-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--text-soft);
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+
+    .pill.blue span.dot {
+      background: var(--accent);
+    }
+
+    .pill.green span.dot {
+      background: var(--accent-3);
+    }
+
+    .pill.purple span.dot {
+      background: var(--accent-2);
+    }
+
+    .pill.red span.dot {
+      background: var(--danger);
+    }
+
+    .phase-body {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .phase-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .phase-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .sub-card {
+      border-radius: 12px;
+      border: 1px solid rgba(30,64,175,0.6);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.06), rgba(15,23,42,0.95));
+      padding: 8px 10px 9px;
+    }
+
+    .sub-card.alt {
+      border-color: rgba(148,163,184,0.5);
+      background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(2,6,23,0.98));
+    }
+
+    .sub-title {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #cbd5f5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-title span.icon {
+      font-size: 14px;
+    }
+
+    .sub-body ul {
+      margin: 0;
+      padding-right: 14px;
+      list-style: disc;
+    }
+
+    .sub-body li {
+      margin-bottom: 2px;
+    }
+
+    .sub-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      background: rgba(15,23,42,0.9);
+      padding: 1px 4px;
+      border-radius: 6px;
+      border: 1px solid rgba(30,64,175,0.5);
+    }
+
+    .note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #e5e7eb;
+      background: rgba(185,28,28,0.12);
+      border-radius: 10px;
+      border: 1px solid rgba(248,113,113,0.45);
+      padding: 5px 7px;
+    }
+
+    /* 3-column lanes for roles */
+    .lanes {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .lanes {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .lane {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(2,6,23,0.99));
+      padding: 14px 14px 16px;
+    }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .lane-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lane-title span.icon {
+      font-size: 18px;
+    }
+
+    .lane-body {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .lane-body h4 {
+      font-size: 11px;
+      font-weight: 600;
+      margin: 6px 0 2px;
+      color: #cbd5f5;
+    }
+
+    .lane-body ul {
+      margin: 0;
+      padding-right: 14px;
+    }
+
+    .lane-body li {
+      margin-bottom: 2px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <div class="tagline">Extra Roadmap · Architecture · Roles · Differentiators</div>
+      <h1>
+        نقشه راه تکمیلی سیستم نوبت‌دهی SaaS
+        <span class="badge">معماری، نقش‌ها، فیچرهای متمایز، UX و کیفیت</span>
+      </h1>
+      <div class="header-sub">
+        <div>
+          فازهای F0–F7 مغز سیستم را ساختند؛ این سند، اسکلت و عضله و پوست محصول را کامل می‌کند تا تبدیل به یک SaaS قابل فروش و نگه‌داری شود.
+        </div>
+        <div class="chips">
+          <div class="chip"><span class="dot"></span> System Architecture</div>
+          <div class="chip"><span class="dot"></span> Role UX Design</div>
+          <div class="chip"><span class="dot"></span> Differentiating Features</div>
+          <div class="chip"><span class="dot"></span> Security · DevOps · DX</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Architecture Deep Dive -->
+    <div class="section-title">
+      <span class="icon">🏛️</span>
+      بخش ۱ – معماری کلی سیستم (Front / n8n / DB / Services / API)
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">A1</span> Logical Architecture
+            </div>
+            <div class="phase-title">
+              <span class="icon">🧱</span>
+              لایه‌ها و مرزبندی مسئولیت‌ها
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Frontend SPA</span>
+              <span class="phase-tag">n8n Backend</span>
+              <span class="phase-tag">Database</span>
+            </div>
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            هر چیزی که این‌جا ق разб شه، بعداً تبدیل می‌شود به Technical Debt
+          </div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🖥️</span> Frontend Web App (SPA)</div>
+              <div class="sub-body">
+                <ul>
+                  <li>وظیفه:
+                    <br>– فقط UI و UX، بدون منطق بیزنسی سنگین.  
+                    <br>– صدا زدن APIها از n8n و نمایش داده‌ها.
+                  </li>
+                  <li>سناریوهای کلیدی:
+                    <br>– Auth (Register/Login)  
+                    <br>– Dashboardهای User، Doctor، Admin  
+                    <br>– Booking / Payments / Wallet UI  
+                    <br>– مدیریت نقش‌ها و تنظیمات SaaS
+                  </li>
+                  <li>قوانین:
+                    <br>– راجع به قوانینی مثل Refund، Capacity، Role Policy، هیچ منطقی در Front نباشد؛ فقط Display.  
+                    <br>– Front همیشه Output نهایی n8n را حقیقت فرض کند.
+                  </li>
+                  <li>ساختار:
+                    <br>– Layout اصلی + ماژول‌های جدا (auth, appointments, wallet, admin, saas).  
+                    <br>– Service layer برای API callها با یک Base URL مشترک.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🧠</span> n8n به‌عنوان Orchestrator بک‌اند</div>
+              <div class="sub-body">
+                <ul>
+                  <li>نقش‌ها:
+                    <br>– پیاده‌سازی تمام Workflows بیزنسی.  
+                    <br>– اتصال به DB، Payment، SMS، Email، Monitoring.
+                  </li>
+                  <li>قواعد:
+                    <br>– هر مسیر API دقیقاً به یک Workflow map شود (مثلاً <code>appointments.book</code>).  
+                    <br>– Decode JWT، Authorization، Validation در ابتدای هر Workflow.
+                  </li>
+                  <li>تنظیم:
+                    <br>– n8n پشت Nginx یا Reverse Proxy، روی Sub path مانند <code>/n8n</code> یا پشت API Gateway.  
+                    <br>– محدودکردن UI مدیریت n8n فقط به IPهای خاص (نه برای همه‌ی دنیا باز).
+                  </li>
+                  <li>مزیت:
+                    <br>– تغییر منطق بدون Deploy کد بک‌اند جدید.  
+                    <br>– قابلیت ساخت سریع Featureهای جدید برای SaaS.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر Front شروع کند تصمیم بیزنسی بگیرد (مثلاً کی Refund بشود)، در واقع Multi-Source of Truth درست کرده‌ای و دیر یا زود دیتای سیستم بهم می‌ریزد.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">A2</span> External Services
+            </div>
+            <div class="phase-title">
+              <span class="icon">🔗</span>
+              دیتابیس، سرویس‌های بیرونی، کنوانسیون API
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">DB</span>
+              <span class="phase-tag">Payment/SMS/Email</span>
+              <span class="phase-tag">API Design</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            Integrations تمیز = کمتر گیر گرفتن در Production
+          </div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🗄️</span> دیتابیس و دسترسی</div>
+              <div class="sub-body">
+                <ul>
+                  <li>یک DB اصلی (PostgreSQL / MySQL) برای:
+                    <br>– داده‌های کلینیک‌ها، یوزرها، نوبت‌ها، تراکنش‌ها، اشتراک‌ها.
+                  </li>
+                  <li>قواعد:
+                    <br>– تمام دسترسی به DB از n8n، نه از Front.  
+                    <br>– استفاده از یک یوزر DB با حداقل Permission لازم.  
+                    <br>– Index روی فیلدهای Query سنگین: <code>clinic_id</code>, <code>doctor_id</code>, <code>date</code>, <code>status</code>.
+                  </li>
+                  <li>Migration:
+                    <br>– حتی اگر دستی، اما نسخه‌دار (Scriptهای SQL با شماره نسخه).  
+                    <br>– روی Staging تست شود قبل از Prod.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🌐</span> Payment / SMS / Email و کنوانسیون API</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Payment:
+                    <br>– یک Workflow مرکزی برای ارتباط با درگاه.  
+                    <br>– تنظیم Timeout، Retry، Logging کامل.
+                  </li>
+                  <li>SMS / Email:
+                    <br>– Credential مجزا برای هر Provider.  
+                    <br>– امکان تغییر Provider در آینده بدون شکستن بقیه‌ی سیستم.
+                  </li>
+                  <li>کنوانسیون API:
+                    <br>– Prefix مشترک: <code>/api/v1/</code>.  
+                    <br>– نام‌گذاری RESTful:  
+                      • <code>POST /auth/login</code>  
+                      • <code>GET /doctors</code>  
+                      • <code>POST /appointments</code>
+                    <br>– برگرداندن Error JSON استاندارد:  
+                      <code>{ "error": { "code": "...", "message": "..." } }</code>
+                  </li>
+                  <li>Versioning:
+                    <br>– نگه‌داشتن نسخه API برای تغییرات بزرگ در آینده.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر الآن API naming و Error structure را شل ول بگیری، همکار Frontendت و هر کلینیک آینده‌ای ازت متنفر خواهند شد.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Roles & UX Deep Dive -->
+    <div class="section-title">
+      <span class="icon">🧍‍♀️</span>
+      بخش ۲ – نقش‌ها و UX (User · Doctor · Clinic Admin · SaaS Owner)
+    </div>
+
+    <section class="lanes">
+      <!-- User -->
+      <div class="lane">
+        <div class="lane-header">
+          <div class="lane-title">
+            <span class="icon">👤</span>
+            User (مریض)
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            Core UX
+          </div>
+        </div>
+        <div class="lane-body">
+          <h4>Job to be done</h4>
+          <ul>
+            <li>بتواند در کمترین زمان ممکن پزشک درست را انتخاب کند، نوبت بگیرد، مطمئن شود رزرو شده و راحت بتواند لغو کند.</li>
+          </ul>
+
+          <h4>Flow اصلی User</h4>
+          <ul>
+            <li>Onboarding:
+              <br>– ثبت‌نام با موبایل، گرفتن OTP (در صورت نیاز)  
+              <br>– تکمیل پروفایل خواستنی: نام، جنسیت، تاریخ تولد (برای آینده سلامت)
+            </li>
+            <li>جست‌وجوی دکتر:
+              <br>– بر اساس تخصص، کلینیک، شهر.  
+              <br>– نمایش امتیاز و Reviewهای مختصر.
+            </li>
+            <li>رزرو:
+              <br>– انتخاب تاریخ → لیست اسلات‌ها.  
+              <br>– نمایش قیمت و قوانین لغو قبل از Confirm.  
+              <br>– پرداخت یا استفاده از کیف پول.
+            </li>
+            <li>بعد از نوبت:
+              <br>– Reminder برای ثبت نظر و امتیاز.  
+              <br>– ذخیره در تاریخچه و امکان رزرو مجدد سریع همان دکتر.
+            </li>
+          </ul>
+
+          <h4>جزئیات UX که نباید گند بزنی</h4>
+          <ul>
+            <li>نمایش واضح وضعیت هر نوبت:  
+              <code>در انتظار پرداخت / رزرو شده / انجام شده / لغو شده / بازگشت وجه</code>.</li>
+            <li>صفحه کیف پول با توضیح: «پول شما از نوبت‌های لغو شده این‌جاست، هر زمان بخواهید برای نوبت جدید استفاده می‌شود».</li>
+            <li>پیام‌های خطا انسانی، نه تکنیکال (مثلاً: «این بازه زمانی دیگر پر شده، لطفاً اسلات دیگر انتخاب کن»).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Doctor -->
+      <div class="lane">
+        <div class="lane-header">
+          <div class="lane-title">
+            <span class="icon">🩺</span>
+            Doctor (پزشک)
+          </div>
+          <div class="pill blue">
+            <span class="dot"></span>
+            Efficiency
+          </div>
+        </div>
+        <div class="lane-body">
+          <h4>Job to be done</h4>
+          <ul>
+            <li>بتواند نوبت‌ها را مدیریت کند بدون اینکه با UI بجنگد؛ بفهمد امروز چند مریض دارد، چه کسانی کنسل شده‌اند، و درآمدش چقدر بوده.</li>
+          </ul>
+
+          <h4>Flow اصلی Doctor</h4>
+          <ul>
+            <li>Login → Redirect به Dashboard روزانه:</li>
+            <li>Dashboard شامل:
+              <br>– لیست نوبت‌های امروز با وضعیت (رزرو، حاضر شد، نیامد، لغو).  
+              <br>– دکمه سریع برای Cancel نوبت با انتخاب reason.  
+              <br>– خلاصه کوتاه هفته (تعداد نوبت، no-show).
+            </li>
+            <li>بخش Schedule:
+              <br>– تعریف شیفت‌های جدید با UI ساده (Date Range + Time Range + Slot Length).  
+              <br>– نمایش گرافیکی شبیه تقویم.
+            </li>
+          </ul>
+
+          <h4>گزارش‌ها و Insight برای Doctor</h4>
+          <ul>
+            <li>تعداد نوبت‌های انجام شده در ماه جاری.</li>
+            <li>میزان لغو توسط بیماران vs توسط دکتر (برای self-awareness).</li>
+            <li>ساعت‌های شلوغ روز (Peak hours) برای تنظیم بهتر شیفت‌ها.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Clinic Admin -->
+      <div class="lane">
+        <div class="lane-header">
+          <div class="lane-title">
+            <span class="icon">🛠️</span>
+            Clinic Admin + SaaS Owner
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            Control & Revenue
+          </div>
+        </div>
+        <div class="lane-body">
+          <h4>Clinic Admin – وظایف و UI</h4>
+          <ul>
+            <li>مدیریت پزشکان: ساخت، فعال/غیرفعال‌کردن، تنظیمات شیفت‌گذاری.</li>
+            <li>مانیتورینگ نوبت‌ها و درآمد کلینیک.</li>
+            <li>دیدن مشکلات رایج: مثلاً کدام دکتر بیشترین no-show دارد.</li>
+          </ul>
+
+          <h4>SaaS Owner – لایه بالاتر</h4>
+          <ul>
+            <li>صفحه مدیریت همه کلینیک‌ها:
+              <br>– وضعیت اشتراک (trial, active, suspended).  
+              <br>– درآمد ماهانه از هر کلینیک.
+            </li>
+            <li>مدیریت پلن‌ها و قیمت‌گذاری:
+              <br>– ساخت / ویرایش Planها.  
+              <br>– تعیین Limitها (دکتر، نوبت، SMS).
+            </li>
+            <li>گزارش کلی محصول:
+              <br>– MRR، رشد، Churn (کلینیک‌هایی که رفته‌اند).  
+              <br>– مصرف کلی SMS، هزینه‌ها و سود تقریبی.</li>
+          </ul>
+
+          <h4>نکته مهم</h4>
+          <ul>
+            <li>برای SaaS Owner، UI باید شبیه ابزار مدیریتی B2B باشد، نه شبیه UI مریض. تمرکز روی نمودار، جدول و اعداد کلان.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Differentiating Features & Future -->
+    <div class="section-title">
+      <span class="icon">🚀</span>
+      بخش ۳ – فیچرهای متمایز، آینده سیستم و ماژول‌های افزونه‌ای
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">D1</span> Differentiators
+            </div>
+            <div class="phase-title">
+              <span class="icon">⭐</span>
+              فیچرهایی که سیستم تو را از بقیه جدا می‌کند
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Smart UX</span>
+              <span class="phase-tag">Data-Driven</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            بدون این‌ها، سیستم فقط «یک نوبت‌دهی دیگر» است
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">⭐</span> سیستم امتیازدهی، Review و اعتماد</div>
+              <div class="sub-body">
+                <ul>
+                  <li>بعد از هر نوبت انجام‌شده:
+                    <br>– ارسال نوتیفیکیشن به User برای امتیاز و نظر کوتاه.  
+                    <br>– ذخیره در جدول <code>doctor_reviews</code>.
+                  </li>
+                  <li>نمایش میانگین امتیاز و تعداد Review در کارت دکتر.</li>
+                  <li>Admin بتواند Reviewهای توهین‌آمیز را علامت‌گذاری کند (Moderation).</li>
+                  <li>این داستان به‌شدت در تصمیم‌گیری User برای انتخاب دکتر تاثیر دارد.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🧠</span> پیشنهاد هوشمند ساعت، دکتر و کلینیک</div>
+              <div class="sub-body">
+                <ul>
+                  <li>براساس تاریخچه:
+                    <br>– بیشتر چه ساعتی نوبت گرفته؟  
+                    <br>– بیشتر کدام دکتر/کلینیک؟  
+                    <br>– چند روز قبل از مراجعه تصمیم می‌گیرد؟
+                  </li>
+                  <li>پیشنهادها:
+                    <br>– «ساعت‌های محبوب تو» هنگام رزرو.  
+                    <br>– «دکترهایی که معمولاً می‌روی» در صفحه اول.
+                  </li>
+                  <li>در آینده:
+                    <br>– الگوریتم ساده Recommender (Rule-based) → بعداً اگر خواستی ML اضافه کن؛ الان دنبال هوش مصنوعی فیک نباش.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            هر SaaS خوبی به مرور از داده‌هایی که جمع کرده استفاده می‌کند تا «هوشمندتر» شود، نه این‌که فقط دیتابیس سیاه‌چاله باشد.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">D2</span> Future Modules
+            </div>
+            <div class="phase-title">
+              <span class="icon">🔌</span>
+              ماژول‌های افزونه‌ای و آینده‌نگر
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Online Consult</span>
+              <span class="phase-tag">EHR</span>
+              <span class="phase-tag">Public API</span>
+            </div>
+          </div>
+          <div class="pill purple">
+            <span class="dot"></span>
+            الان فقط جای Placeholder بساز، نه پیاده‌سازی کامل
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🎥</span> مشاوره آنلاین (Video / Chat)</div>
+              <div class="sub-body">
+                <ul>
+                  <li>استفاده از همان موتور اسلات برای «نوبت آنلاین» به جای حضوری.</li>
+                  <li>اتصال به سرویس Video (طرف ثالث) از طریق n8n:
+                    <br>– ایجاد جلسه اختصاصی برای هر نوبت.  
+                    <br>– ارسال لینک به User و Doctor.
+                  </li>
+                  <li>UI:
+                    <br>– حالت «در حال مشاوره آنلاین» برای نوبت.  
+                    <br>– تایمر جلسه، پایان جلسه، ثبت گزارش مختصر.
+                  </li>
+                  <li>فعلاً فقط معماری + Placeholder API؛ Implementation را بنداز بعد از پایداری Core.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🧾</span> پرونده سلامت، فایل‌ها، و Public API</div>
+              <div class="sub-body">
+                <ul>
+                  <li>پرونده سلامت ساده:
+                    <br>– جدول <code>user_records</code> برای نگه‌داری Metadata نسخه‌ها، آزمایش‌ها، فایل‌های پیوست.  
+                    <br>– آپلود فایل از طریق Front → ذخیره در Object Storage → لینک در DB.
+                  </li>
+                  <li>Public API:
+                    <br>– ایجاد Endpointهای رسمی برای استفاده در اپ موبایل و Integrations.  
+                    <br>– Auth با API key / OAuth در آینده برای کلینیک‌های بزرگ.
+                  </li>
+                  <li>گره زدن این‌ها به SaaS:
+                    <br>– برخی پلن‌ها ممکن است ماژول EHR را داشته باشند، برخی نه (Feature Flags).  
+                    <br>– قابلیت روشن/خاموش کردن ماژول‌ها برای هر کلینیک.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر الان بروی همه‌ی این Featureها را پیاده کنی بدون این‌که Core پایدار باشد، نتیجه می‌شود سوپرمارکت فیچر با پایه‌ی لرزان.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: UX, Security, Dev Process -->
+    <div class="section-title">
+      <span class="icon">🛡️</span>
+      بخش ۴ – UX Guidelines، امنیت، و فرایند توسعه
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">X1</span> UX Guidelines
+            </div>
+            <div class="phase-title">
+              <span class="icon">🎨</span>
+              اصول طراحی رابط برای تیم Frontend
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Consistency</span>
+              <span class="phase-tag">Clarity</span>
+            </div>
+          </div>
+          <div class="pill green">
+            <span class="dot"></span>
+            UX بد، بهترین بک‌اند را هم نابود می‌کند
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🧩</span> طراحی کامپوننت‌محور</div>
+              <div class="sub-body">
+                <ul>
+                  <li>ساخت کتابخانه کامپوننت مشترک:
+                    <br>– Button, Input, Select, Modal, Card, Tabs, Badge.  
+                    <br>– ساخت کامپوننت‌های خاص: AppointmentCard, SlotPicker, WalletSummary.
+                  </li>
+                  <li>Theme:
+                    <br>– Dark/Light Theme با متغیرهای CSS.  
+                    <br>– استفاده از یک سیستم رنگ ثابت برای Roleها، Statusها (مثلاً رنگ خاص برای cancelled / booked / pending).
+                  </li>
+                  <li>Form UX:
+                    <br>– Validation واضح و inline.  
+                    <br>– Disable کردن دکمه‌ها هنگام Submit تا دوبار کلیک نشود.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🔍</span> شفافیت وضعیت و ارورها</div>
+              <div class="sub-body">
+                <ul>
+                  <li>در هر صفحه اصلی، نشان‌دادن Status اصلی:
+                    <br>– مثلاً در صفحه Appointment: وضعیت نوبت + وضعیت پرداخت + امکان لغو.</li>
+                  <li>Errors:
+                    <br>– دسته‌بندی خطاها:  
+                      • خطای خود کاربر (ورودی اشتباه)  
+                      • خطای سیستم (سرویس خارجی، n8n، DB)  
+                    <br>– نمایش پیام انسانی برای دسته دوم:  
+                      «مشکلی در سرور پیش آمده، نوبت شما ثبت نشده؛ دوباره تلاش کن.»
+                  </li>
+                  <li>Loading states:
+                    <br>– Skeleton / Spinner جایی که Query سنگین است.  
+                    <br>– جلوگیری از رها کردن کاربر در صفحه‌ی خالی.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            اگر UI تست نشود و روی موبایل هم خوب نشود، نصف بازار بالقوه‌ات را خودت می‌سوزانی.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-overlay"></div>
+        <div class="phase-header">
+          <div class="phase-main-title">
+            <div class="phase-badge">
+              <span class="num">X2</span> Security & Dev Process
+            </div>
+            <div class="phase-title">
+              <span class="icon">⚙️</span>
+              امنیت، Git Flow، و تعامل تیمی
+            </div>
+            <div class="phase-tags">
+              <span class="phase-tag">Security</span>
+              <span class="phase-tag">Git</span>
+              <span class="phase-tag">DX</span>
+            </div>
+          </div>
+          <div class="pill red">
+            <span class="dot"></span>
+            امنیت را اگر نصفه بگیری، روزی دردت را با بهره‌ی مرکب پس می‌گیری
+          </div>
+        </div>
+
+        <div class="phase-body">
+          <div class="phase-columns">
+            <div class="sub-card">
+              <div class="sub-title"><span class="icon">🔒</span> اصول امنیتی حداقلی</div>
+              <div class="sub-body">
+                <ul>
+                  <li>JWT:
+                    <br>– مدت اعتبار معقول (مثلاً چند ساعت).  
+                    <br>– Refresh Token در صورت نیاز برای UX بهتر.
+                  </li>
+                  <li>رمز عبور:
+                    <br>– Hash با bcrypt/argon2.  
+                    <br>– هرگز ذخیره Plaintext.
+                  </li>
+                  <li>Rate Limiting:
+                    <br>– روی Endpointهای حساس: auth, payments, booking.
+                  </li>
+                  <li>Validation سمت n8n و Front:
+                    <br>– هر ورودی از Front باید دوباره در n8n validate شود.
+                  </li>
+                  <li>دسترسی به n8n UI:
+                    <br>– محدود به IP یا VPN.  
+                    <br>– Credential قوی برای Admin n8n.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-card alt">
+              <div class="sub-title"><span class="icon">🌿</span> Git Flow، مستندسازی و همکاری تیمی</div>
+              <div class="sub-body">
+                <ul>
+                  <li>Git:
+                    <br>– Branch اصلی: <code>main</code> (Prod)، <code>develop</code> (Dev).  
+                    <br>– Feature Branch برای هر فیچر و Merge با Pull Request.</li>
+                  <li>Versioning n8n:
+                    <br>– Export Workflowهای مهم و نگه‌داری در Git (JSON).  
+                    <br>– برچسب زدن روی نسخه‌هایی که با DB Migrationها هماهنگ‌اند.
+                  </li>
+                  <li>مستندات:
+                    <br>– یک فایل <code>API.md</code> برای لیست Endpointها و Payloadها.  
+                    <br>– یک <code>WORKFLOWS.md</code> که نقشه ارتباط Workflowهای n8n را توضیح دهد.
+                  </li>
+                  <li>تعامل:
+                    <br>– تو (n8n) و همکارت (Front) باید روی قرارداد API قبل از کدنویسی سنگین توافق کنید.  
+                    <br>– هر تغییری در API → PR + Update مستندات، نه «بی‌سروصدا».
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            بدون Git Flow و مستندات، هر Feature جدید تبدیل می‌شود به جنگ داخلی؛ و هر باگ تبدیل می‌شود به «تقریباً هیچ‌کس نمی‌داند چه شد».
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-note">
+      <div>
+        حالا با سه فایل: F0–F3، F4–F7، و این «تکمیلی»، یک تصویر کامل از محصول داری؛ از دیتابیس تا UX و SaaS و مانیتورینگ.
+      </div>
+      <div>
+        قدم بعدی منطقی: یکی از Flowهای Critical را انتخاب کن (مثلاً <code>appointments.book</code> یا <code>notifications.dispatch</code>) تا Node به Node برای n8n دربیاریم و از حالت «نقشه» برسیم به «پیاده‌سازی واقعی».
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
